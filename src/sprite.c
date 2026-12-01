@@ -1,27 +1,35 @@
-#include "../include/sprite.h"
+#include <ncurses.h>
 #include <stdlib.h>
-#include <stdio.h>
+#include "../include/sprite.h"
+#include "../include/utils.h"
 
-Sprite createSprite(const char* path, size_t size_x, size_t size_y) {
+Sprite*	loadSprite(const char* path, size_t width, size_t height, int colorPair) {
 	FILE* f = fopen(path, "r");
-	if (!f) { printf("err\n"); }
-	// TODO: обработка ошибок
-	Sprite spr;
-	spr.text = malloc(sizeof(char*) * size_y);
-
-	for (size_t i = 0; i < size_y; i++) {
-		spr.text[i] = malloc(sizeof(char) * (size_x + 1));
-		fgets(spr.text[i], size_x + 1, f);
+	EXPECT_PTR(!f, "Failed to open sprite file");
+	Sprite spr = {width++, height, NULL, colorPair};
+	spr.text = malloc(sizeof(char*) * height);
+	EXPECT_PTR(!spr.text, "Failed to allocate memory for sprite text");
+	for (size_t i = 0; i < height; i++) {
+		spr.text[i] = malloc(sizeof(char) * width);
+		EXPECT_PTR(!spr.text[i], "Failed to allocate memory for sprite line");
+		EXPECT_PTR(!fgets(spr.text[i], width, f), "Failed to read sprite line from file");
 	}
 
-	spr.size_x = size_x, spr.size_y = size_y, spr.pos_x = 0, spr.pos_y = 0;
+	fclose(f);
 
-	return spr;
+	return &spr;
 }
 
-void unloadSprite(Sprite* spr) {
-	for (size_t i = 0; i < spr->size_y; i++) {
-		free(spr->text[i]);
+void		drawSprite(Sprite* spr, size_t pos_x, size_t pos_y) {
+	for (size_t i = 0; i < spr->height; i++) {
+		attron(COLOR_PAIR(spr->colorPair));
+		mvprintw(pos_y + spr->height, pos_x, spr->text[i]);
+		attroff(COLOR_PAIR(spr->colorPair));
 	}
+}
+
+void	unloadSprite(Sprite* spr) {
+	for (size_t i = 0; i < spr->height; i++)
+		free(spr->text[i]);
 	free(spr->text);
 }

@@ -1,12 +1,13 @@
-#include <stddef.h>
-
 #pragma once
 
+#include <stddef.h>
+
 typedef struct {
-	size_t	pos_x, pos_y;
-	size_t	size_x, size_y;
+	size_t	width, height;
 	char**	text;
+	int		colorPair;
 } Sprite;
 
-Sprite	createSprite(const char* path, size_t size_x, size_t size_y);
+Sprite*	loadSprite(const char* path, size_t width, size_t height, int colorPair);
+void		drawSprite(Sprite* spr, size_t pos_x, size_t pos_y);
 void	unloadSprite(Sprite* spr);
