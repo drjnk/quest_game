@@ -11,12 +11,6 @@ find_package(Curses REQUIRED)
 
 add_executable(quest_game
 	src/main.c
-	src/screenman.c
-	src/location.c
-	src/player.c
-	src/sprite.c
-	src/entity.c
-	src/dialogue.c
 )
 
 target_link_libraries(quest_game PRIVATE ${CURSES_LIBRARIES})
