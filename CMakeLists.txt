@@ -13,6 +13,8 @@ add_executable(quest_game
 	src/main.c
 	src/sprite.c
 	src/screenman.c
+	src/utils.c
+	src/player.c
 )
 
 target_link_libraries(quest_game PRIVATE ${CURSES_LIBRARIES})

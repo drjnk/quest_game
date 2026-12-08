@@ -1,6 +1,6 @@
-#ifndef UTILS_H
-
+#pragma once
 #include <ncurses.h>
+
 #define EXPECT(code, err_msg) if (code) { \
 	attron(COLOR_PAIR(1)); \
 	mvprintw(0, 0, "%s", err_msg); \
@@ -15,4 +15,4 @@
 	return NULL; \
 }
 
-#endif
+long getTimeInMs();

@@ -20,10 +20,18 @@ Sprite* loadSprite(size_t width, size_t height, int color, const char* path) {
 	return spr;
 }
 
-void drawSprite(int x, int y, Sprite* spr) {
+void drawSprite(int y, int x, Sprite* spr) {
 	attron(COLOR_PAIR(spr->color));
 	for (size_t i = 0; i < spr->height; i++) {
 		mvprintw(y + i, x, "%s", spr->text[i]);
 	}
 	attroff(COLOR_PAIR(spr->color));
+}
+
+void destroySprite(Sprite* spr) {
+	for (size_t i = 0; i < spr->height; i++) {
+		free(spr->text[i]);
+	}
+	free(spr->text);
+	free(spr);
 }

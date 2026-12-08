@@ -1,15 +1,25 @@
 #include <ncurses.h>
 #include "screenman.h"
+#include "utils.h"
 
-int startScreen() {
-	initscr();
+#define FRAME_MS 33
+
+long startScreen() {
+    initscr();
+	if (!has_colors()) return 0L;
+    cbreak();
+    noecho();
+    nodelay(stdscr, TRUE);
+    curs_set(0);
+    start_color();
+    init_pair(1, COLOR_CYAN, COLOR_BLACK);
+
 
 	cbreak();
 	noecho();
 	nodelay(stdscr, TRUE);
+	keypad(stdscr, TRUE);
 	curs_set(0);
-
-	if (!has_colors()) return -1;
 
 	init_pair(0, COLOR_BLACK, COLOR_BLACK);
 	init_pair(1, COLOR_RED, COLOR_BLACK);
@@ -21,6 +31,28 @@ int startScreen() {
 	init_pair(7, COLOR_WHITE, COLOR_BLACK);
 
 	start_color();
+    long start = getTimeInMs();
 
-	return 0;
+	return start;
+}
+
+int drawScreenFrame(ScreenMan* man, long start) {
+	long frame_start = getTimeInMs();
+
+	int frame = ((getTimeInMs() - start) / 150) % 2;
+
+	erase();
+
+	getmaxyx(stdscr, man->max_y, man->max_x);
+	int result = drawFrameOfPlayer(man->pl, man->max_y, man->max_x);
+
+	refresh();
+
+	long elapsed = getTimeInMs() - frame_start;
+	if (elapsed < FRAME_MS) napms((int)(FRAME_MS - elapsed));
+	return result;
+}
+
+void destroyScreenMan(ScreenMan man) {
+	destroyPlayer(man.pl);
 }

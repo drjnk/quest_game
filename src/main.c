@@ -1,38 +1,21 @@
 #include <ncurses.h>
-#include <stdlib.h>
 #include "screenman.h"
-#include "sprite.h"
+#include "player.h"
 
-int main() {
-	if (startScreen()) {
-		mvprintw(0, 0, "The terminal doesn't support colors");
-		goto cleanup;
-	}
+#define FRAME_MS   33	// ~30 FPS (по настроению)
 
-	Sprite* spr = loadSprite(3, 3, 1, "../sprites/player.ascii");
-	int x = 3, y = 3;
+int main(void) {
+	long start = startScreen();
 
-	//while (true) {
-		erase();
-		drawSprite(x, y, spr);
-		refresh();
-		/*switch (getch()) {
-			case 'q':
-				goto cleanup;
-				break;
-			case 's':
-				y++;
-				break;
-			case 'w':
-				if (y > 0) y--;
-				break;
-		}*/
-	//}
-	
-	while (true) {}
+	ScreenMan man = {loadPlayer(0, 0, 1, 3, 3, "../sprites/player.ascii")};
+	int x = 0, y = 0;
+
+    while (true) {
+		if (drawScreenFrame(&man, start)) goto cleanup;
+    }
 
 cleanup:
-	//free(spr);
-	//endwin();
-	return 0;
+	endwin();
+	destroyScreenMan(man);
+    return 0;
 }

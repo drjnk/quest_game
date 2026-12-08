@@ -1,5 +1,4 @@
-#ifndef SPRITE_H
-#define SPRITE_H
+#pragma once
 #include <stddef.h>
 
 typedef struct {
@@ -9,6 +8,6 @@ typedef struct {
 	int color;
 } Sprite;
 
-Sprite*	loadSprite(size_t width, size_t height, int color, const char* path);
-void	drawSprite(int x, int y, Sprite* spr);
-#endif
+Sprite*	loadSprite(size_t height, size_t width, int color, const char* path);
+void	drawSprite(int y, int x, Sprite* spr);
+void	destroySprite(Sprite* spr);
