@@ -7,7 +7,7 @@
 int main(void) {
 	long start = startScreen();
 
-	ScreenMan man = {loadPlayer(0, 0, 1, 3, 3, "../sprites/player.ascii")};
+	ScreenMan man = {loadPlayer(0, 0, 1, 3, 3, "../sprites/player.ascii"), loadLocation(2, "../sprites/location.ascii")};
 	int x = 0, y = 0;
 
     while (true) {

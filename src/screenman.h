@@ -1,10 +1,11 @@
 #pragma once
+#include "location.h"
 #include "sprite.h"
 #include "player.h"
 
 typedef struct {
-	Player* pl;
-	int max_x, max_y;
+	Player*		pl;
+	Location*	loc;
 } ScreenMan;
 
 long	startScreen();

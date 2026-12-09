@@ -1,5 +1,6 @@
 #include <ncurses.h>
 #include "screenman.h"
+#include "location.h"
 #include "utils.h"
 
 #define FRAME_MS 33
@@ -7,6 +8,7 @@
 long startScreen() {
     initscr();
 	if (!has_colors()) return 0L;
+
     cbreak();
     noecho();
     nodelay(stdscr, TRUE);
@@ -43,8 +45,10 @@ int drawScreenFrame(ScreenMan* man, long start) {
 
 	erase();
 
-	getmaxyx(stdscr, man->max_y, man->max_x);
-	int result = drawFrameOfPlayer(man->pl, man->max_y, man->max_x);
+	int my, mx;
+	getmaxyx(stdscr, my, mx);
+	int result = drawLocation(my, mx, man->loc);
+	result += drawFrameOfPlayer(man->pl, my, mx);
 
 	refresh();
 
