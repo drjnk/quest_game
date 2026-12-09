@@ -41,14 +41,12 @@ long startScreen() {
 int drawScreenFrame(ScreenMan* man, long start) {
 	long frame_start = getTimeInMs();
 
-	int frame = ((getTimeInMs() - start) / 150) % 2;
-
 	erase();
 
 	int my, mx;
 	getmaxyx(stdscr, my, mx);
 	int result = drawLocation(my, mx, man->loc);
-	result += drawFrameOfPlayer(man->pl, my, mx);
+	result += drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
 
 	refresh();
 
@@ -59,4 +57,5 @@ int drawScreenFrame(ScreenMan* man, long start) {
 
 void destroyScreenMan(ScreenMan man) {
 	destroyPlayer(man.pl);
+	destroyLocation(man.loc);
 }

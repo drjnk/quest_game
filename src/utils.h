@@ -15,4 +15,7 @@
 	return NULL; \
 }
 
+#define OFFSET_Y 5
+#define OFFSET_X 5
+
 long getTimeInMs();

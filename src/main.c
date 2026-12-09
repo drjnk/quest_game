@@ -7,8 +7,7 @@
 int main(void) {
 	long start = startScreen();
 
-	ScreenMan man = {loadPlayer(0, 0, 1, 3, 3, "../sprites/player.ascii"), loadLocation(2, "../sprites/location.ascii")};
-	int x = 0, y = 0;
+	ScreenMan man = {loadPlayer(1, 1, 1, 3, 3, "../sprites/player.ascii"), loadLocation(2, "../sprites/location.ascii")};
 
     while (true) {
 		if (drawScreenFrame(&man, start)) goto cleanup;

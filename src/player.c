@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <ncurses.h>
 #include "sprite.h"
+#include "location.h"
 #include "player.h"
 
 Player* loadPlayer(int y, int x, int color, size_t height, size_t width, const char* path) {
@@ -11,18 +12,30 @@ Player* loadPlayer(int y, int x, int color, size_t height, size_t width, const c
 	return pl;
 }
 
-int drawFrameOfPlayer(Player* pl, int maxy, int maxx) {
-	int ch = getch();
-	if (ch == 'q') return -1;
-	if (ch == 'w') --pl->y;
-	if (ch == 's') ++pl->y;
-	if (ch == 'a') --pl->x;
-	if (ch == 'd') ++pl->x;
+int drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx) {
+	int dy = 0, dx = 0;
+	switch (getch()) {
+		case 'q': return -1;
+		case 'w':
+			--dy;
+			break;
+		case 's':
+			++dy;
+			break;
+		case 'a':
+			--dx;
+			break;
+		case 'd':
+			++dx;
+			break;
+	}
 
-	if (pl->y < 0)						pl->y = 0;
-	if (pl->x < 0)						pl->x = 0;
-	if (pl->y > maxy - pl->spr->height)	pl->y = maxy - pl->spr->height;
-	if (pl->x > maxx - pl->spr->width)	pl->x = maxx - pl->spr->width;
+	if (isTileAvailable(tiles,
+				pl->y + dy + (dy > 0 ? pl->spr->height - 1 : 0),
+				pl->x + dx + (dx > 0 ? pl->spr->width - 1 : 0))) {
+		pl->x += dx;
+		pl->y += dy;
+	}
 
 	drawSprite(pl->y, pl->x, pl->spr);
 

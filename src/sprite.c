@@ -2,7 +2,7 @@
 #include "sprite.h"
 #include "utils.h"
 
-Sprite* loadSprite(size_t width, size_t height, int color, const char* path) {
+Sprite* loadSprite(size_t height, size_t width, int color, const char* path) {
 	Sprite* spr = malloc(sizeof(Sprite));
 	spr->width = width;
 	spr->height = height;
@@ -21,9 +21,12 @@ Sprite* loadSprite(size_t width, size_t height, int color, const char* path) {
 }
 
 void drawSprite(int y, int x, Sprite* spr) {
+	y += OFFSET_Y;
+	x += OFFSET_X;
 	attron(COLOR_PAIR(spr->color));
 	for (size_t i = 0; i < spr->height; i++) {
-		mvprintw(y + i, x, "%s", spr->text[i]);
+		for (size_t j = 0; j < spr->width; j++)
+			if (spr->text[i][j] != ' ') mvprintw(y + i, x + j, "%c", spr->text[i][j]);
 	}
 	attroff(COLOR_PAIR(spr->color));
 }
