@@ -11,6 +11,7 @@ struct Location {
 };
 typedef struct Location Location;
 
+int**		generateTileMap(Sprite* spr, int height, int width);
 Location*	loadLocation(int color, const char* path);
 int			drawLocation(int my, int mx, Location* loc);
 int			isTileAvailable(int** tiles, int y, int x);

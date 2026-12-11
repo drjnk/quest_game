@@ -30,13 +30,14 @@ int drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx) {
 			break;
 	}
 
-	if (isTileAvailable(tiles,
-				pl->y + dy + (dy > 0 ? pl->spr->height - 1 : 0),
-				pl->x + dx + (dx > 0 ? pl->spr->width - 1 : 0))) {
-		pl->x += dx;
-		pl->y += dy;
+	for (int i = 0; i < pl->spr->width; i++) {
+		if (!isTileAvailable(tiles, pl->y + pl->spr->height + dy - 1, pl->x + i + dx)) goto draw;
 	}
 
+	pl->x += dx;
+	pl->y += dy;
+
+draw:
 	drawSprite(pl->y, pl->x, pl->spr);
 
 	return 0;

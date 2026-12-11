@@ -3,27 +3,34 @@
 #include "sprite.h"
 #include "utils.h"
 
-Location* loadLocation(int color, const char* path) {
-	Location* loc = malloc(sizeof(Location));
-	EXPECT_PTR(
-			!(loc->tiles = malloc(LOCATION_H * sizeof(int*))),
-			"Failed to allocate memory for location's tiles");
-	for (size_t i = 0; i < LOCATION_H; i++) {
+int** generateTileMap(Sprite* spr, int height, int width) {
+	int** tiles = malloc(sizeof(int*) * height);
+	EXPECT_PTR(!tiles, "Failed to allocate memory for location's tiles");
+
+	for (size_t i = 0; i < height; i++) {
 		EXPECT_PTR(
-				!(loc->tiles[i] = malloc(LOCATION_W * sizeof(int))),
+				!(tiles[i] = malloc(width * sizeof(int))),
 				"Failed to allocate memory for location's tile line");
-		if (i == 0 || i == LOCATION_H - 1) {
-			for (size_t j = 0; j < LOCATION_W; j++)
-				loc->tiles[i][j] = 0;
-		} else {
-			for (size_t j = 0; j < LOCATION_W; j++)
-				loc->tiles[i][j] = (j == 0 || j == LOCATION_W - 1) ? 0 : 1;
+		for (size_t j = 0; j < width; j++) {
+			if (spr->text[i][j] == '\n' || spr->text[i][j] == EOF) {
+				continue;
+			} else if (spr->text[i][j] != ' ') {
+				tiles[i][j] = 0;
+			} else {
+				tiles[i][j] = 1;
+			}
 		}
 	}
+	return tiles;
+}
+
+Location* loadLocation(int color, const char* path) {
+	Location* loc = malloc(sizeof(Location));
 	EXPECT_PTR(!loc, "Failed to allocate memory for location");
 	EXPECT_PTR(
 			!(loc->spr = loadSprite(LOCATION_H, LOCATION_W, color, path)),
 			"Failed to load location sprite");
+	loc->tiles = generateTileMap(loc->spr, LOCATION_H, LOCATION_W);
 	return loc;
 }
 
