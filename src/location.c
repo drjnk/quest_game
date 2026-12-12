@@ -1,17 +1,19 @@
 #include <stdlib.h>
 #include "location.h"
 #include "sprite.h"
+#include "entity.h"
 #include "utils.h"
 
-int** generateTileMap(Sprite* spr, int height, int width) {
-	int** tiles = malloc(sizeof(int*) * height);
+int** generateTileMap(Sprite* spr) {
+	EXPECT_PTR(!spr, "Sprite is NULL");
+	int** tiles = malloc(sizeof(int*) * spr->height);
 	EXPECT_PTR(!tiles, "Failed to allocate memory for location's tiles");
 
-	for (size_t i = 0; i < height; i++) {
+	for (size_t i = 0; i < spr->height; i++) {
 		EXPECT_PTR(
-				!(tiles[i] = malloc(width * sizeof(int))),
+				!(tiles[i] = malloc(spr->width * sizeof(int))),
 				"Failed to allocate memory for location's tile line");
-		for (size_t j = 0; j < width; j++) {
+		for (size_t j = 0; j < spr->width; j++) {
 			if (spr->text[i][j] == '\n' || spr->text[i][j] == EOF) {
 				continue;
 			} else if (spr->text[i][j] != ' ') {
@@ -30,7 +32,10 @@ Location* loadLocation(int color, const char* path) {
 	EXPECT_PTR(
 			!(loc->spr = loadSprite(LOCATION_H, LOCATION_W, color, path)),
 			"Failed to load location sprite");
-	loc->tiles = generateTileMap(loc->spr, LOCATION_H, LOCATION_W);
+	EXPECT_PTR(
+			!(loc->entities = malloc(sizeof(Entity*) * ENTITIES_MAX)),
+			"Failed to allocate memory for entities in location");
+	loc->tiles = generateTileMap(loc->spr);
 	return loc;
 }
 
@@ -39,6 +44,16 @@ int	drawLocation(int my, int mx, Location* loc) {
 			"Terminal size isn't enough to draw location");*/
 	drawSprite(0, 0, loc->spr);
 	return 0;
+}
+
+int addEntity(Location* loc, Entity* ent) {
+	if (loc->_entCounter >= ENTITIES_MAX) return -1;
+	loc->entities[loc->_entCounter++] = ent;
+	return 0;
+}
+
+int removeEntity(Location* loc, size_t entId) {
+	return -1; // TODO: implement
 }
 
 int	isTileAvailable(int** tiles, int y, int x) {

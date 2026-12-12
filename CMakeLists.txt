@@ -16,6 +16,7 @@ add_executable(quest_game
 	src/utils.c
 	src/player.c
 	src/location.c
+	src/entity.c
 )
 
 target_link_libraries(quest_game PRIVATE ${CURSES_LIBRARIES})
