@@ -12,9 +12,9 @@ Player* loadPlayer(int y, int x, int color, size_t height, size_t width, const c
 	return pl;
 }
 
-int drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx) {
+int drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx, int ch) {
 	int dy = 0, dx = 0;
-	switch (getch()) {
+	switch (ch) {
 		case 'q': return -1;
 		case 'w':
 			--dy;

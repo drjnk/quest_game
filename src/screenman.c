@@ -46,19 +46,41 @@ int drawScreenFrame(ScreenMan* man, long start) {
 	int my, mx;
 	getmaxyx(stdscr, my, mx);
 	int result = drawLocation(my, mx, man->loc);
-			drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
 	bool drawn = false;
+
+	int ch = getch();
+
 	for (int i = 0; i < man->loc->entCounter; i++) {
+		if (ch == 'e') {
+			switch (man->loc->entities[i]->interact(man->pl->y, man->pl->x)) {
+				case NEXT_LOCATION:
+					man->loc = man->loc->next;
+					break;
+				case DIALOGUE_TOGGLE:
+					man->loc->entities[i]->dial->visible = !man->loc
+						->entities[i]->dial->visible;
+					break;
+				default:
+					printf("ERR: UB in entity[%d].interact\n", i);
+					return -1;
+			}
+		} else {
+			// TODO: implement closing dialogs on move
+		}
+
 		result += drawEntity(man->loc->entities[i]);
+		if (man->loc->entities[i]->dial->visible)
+			drawDialogue(man->loc->entities[i]->dial);
 		if (man->loc->entities[i]->y + man->loc->entities[0]->spr->height - 1 >
 				man->pl->y + man->pl->spr->height - 1) {
-			drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
+			drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch);
 			drawn = true;
 		}
+
 	}
-	if (!drawn) drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
+	if (!drawn) drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch);
 	if (man->loc->entCounter == 0)
-		drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
+		drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch);
 
 	refresh();
 

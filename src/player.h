@@ -8,5 +8,5 @@ typedef struct {
 } Player;
 
 Player*	loadPlayer(int y, int x, int color, size_t height, size_t width, const char* path);
-int		drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx);
+int		drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx, int ch);
 void	destroyPlayer(Player* pl);
