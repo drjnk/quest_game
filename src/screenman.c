@@ -59,13 +59,12 @@ int drawScreenFrame(ScreenMan* man, long start) {
 				case DIALOGUE_TOGGLE:
 					man->loc->entities[i]->dial->visible = !man->loc
 						->entities[i]->dial->visible;
+					man->dial = i;
 					break;
 				default:
 					printf("ERR: UB in entity[%d].interact\n", i);
 					return -1;
 			}
-		} else {
-			// TODO: implement closing dialogs on move
 		}
 
 		result += drawEntity(man->loc->entities[i]);
@@ -73,7 +72,8 @@ int drawScreenFrame(ScreenMan* man, long start) {
 			drawDialogue(man->loc->entities[i]->dial);
 		if (man->loc->entities[i]->y + man->loc->entities[0]->spr->height - 1 >
 				man->pl->y + man->pl->spr->height - 1) {
-			drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch);
+			if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
+				man->loc->entities[man->dial]->dial->visible = false;
 			drawn = true;
 		}
 

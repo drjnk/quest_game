@@ -40,7 +40,7 @@ int drawFrameOfPlayer(Player* pl, int** tiles, int maxy, int maxx, int ch) {
 draw:
 	drawSprite(pl->y, pl->x, pl->spr);
 
-	return 0;
+	return dx + dy;
 }
 
 void destroyPlayer(Player* pl) {

@@ -6,6 +6,7 @@
 typedef struct {
 	Player*		pl;
 	Location*	loc;
+	int			dial;
 } ScreenMan;
 
 long	startScreen();
