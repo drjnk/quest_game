@@ -9,7 +9,7 @@ struct Location {
 	Sprite*				spr;
 	int**				tiles;
 	Entity**			entities; // Entities are loadable manually
-	size_t				_entCounter;
+	size_t				entCounter;
 	struct Location*	next;
 };
 typedef struct Location Location;

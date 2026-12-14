@@ -47,8 +47,15 @@ int	drawLocation(int my, int mx, Location* loc) {
 }
 
 int addEntity(Location* loc, Entity* ent) {
-	if (loc->_entCounter >= ENTITIES_MAX) return -1;
-	loc->entities[loc->_entCounter++] = ent;
+	if (loc->entCounter >= ENTITIES_MAX) return -1;
+	loc->entities[loc->entCounter++] = ent;
+	int** map = generateTileMap(ent->spr);
+	for (int i = 0; i < ent->spr->height; i++) {
+		for (int j = 0; j < ent->spr->width; j++) {
+			loc->tiles[i + ent->y][j + ent->x] = map[i][j];
+		}
+	}
+	free(map);
 	return 0;
 }
 

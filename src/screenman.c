@@ -46,10 +46,19 @@ int drawScreenFrame(ScreenMan* man, long start) {
 	int my, mx;
 	getmaxyx(stdscr, my, mx);
 	int result = drawLocation(my, mx, man->loc);
-	result += drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
-	for (int i = 0; i < man->loc->_entCounter; i++) {
-		drawEntity(man->loc->entities[i]);
+			drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
+	bool drawn = false;
+	for (int i = 0; i < man->loc->entCounter; i++) {
+		result += drawEntity(man->loc->entities[i]);
+		if (man->loc->entities[i]->y + man->loc->entities[0]->spr->height - 1 >
+				man->pl->y + man->pl->spr->height - 1) {
+			drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
+			drawn = true;
+		}
 	}
+	if (!drawn) drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
+	if (man->loc->entCounter == 0)
+		drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx);
 
 	refresh();
 
