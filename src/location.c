@@ -35,7 +35,7 @@ Location* loadLocation(int color, const char* path) {
 	EXPECT_PTR(
 			!(loc->entities = malloc(sizeof(Entity*) * ENTITIES_MAX)),
 			"Failed to allocate memory for entities in location");
-	loc->tiles = generateTileMap(loc->spr);
+	loc->tiles = generateTileMap(loc->spr), loc->entCounter = 0;
 	return loc;
 }
 
@@ -50,10 +50,8 @@ int addEntity(Location* loc, Entity* ent) {
 	if (loc->entCounter >= ENTITIES_MAX) return -1;
 	loc->entities[loc->entCounter++] = ent;
 	int** map = generateTileMap(ent->spr);
-	for (int i = 0; i < ent->spr->height; i++) {
-		for (int j = 0; j < ent->spr->width; j++) {
-			loc->tiles[i + ent->y][j + ent->x] = map[i][j];
-		}
+	for (int i = 0; i < ent->spr->width; i++) {
+		loc->tiles[ent->spr->height + ent->y - 1][i + ent->x] = map[ent->spr->height - 1][i];
 	}
 	free(map);
 	return 0;

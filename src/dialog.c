@@ -13,6 +13,26 @@ Dialog* loadDialog(char** str, int* len, int count, int y, int x, int color) {
 	return dial;
 }
 
+Dialog* loadDialogFromConsts(const char* str, const int* len, int count, int y, int x, int color) {
+	char** s = malloc(sizeof(char*) * count);
+	EXPECT_PTR(!s, "[DLFC1] Failed to allocate memory");
+	int* a = malloc(sizeof(int) * count);
+	EXPECT_PTR(!a, "[DLFC2] Failed to allocate memory");
+
+	int last = 0;
+	for (int i = 0; i < count; i++) {
+		EXPECT_PTR(!(s[i] = malloc(len[i] * sizeof(char))),
+				"[DLFC3] Failed to allocate memory");
+		a[i] = len[i];
+		for (int j = 0; j < len[i]; j++)
+			s[i][j] = str[j + last];
+
+		last += len[i];
+	}
+
+	return loadDialog(s, a, count, y, x, color);
+}
+
 int	drawDialog(Dialog* dial) {
 	attron(COLOR_PAIR(dial->color));
 	for (int i = dial->x; i < dial->x + dial->len[dial->current] + 4; i++) {

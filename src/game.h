@@ -1,15 +1,12 @@
 #pragma once
 
-#include <stdlib.h>
-#include <stdio.h>
-#include <ncurses.h>
-#include "utils.h"
-#include "screenman.h"
 #include "location.h"
-#include "sprite.h"
-#include "dialog.h"
 
 typedef struct {
-	Player*		pl;
-	Location*	loc;
+	Location* startRoom;
 } Game;
+
+Game*	loadGameResources();
+
+int		rockInteract(int y, int x, int py, int px);
+int		doorInteract(int y, int x, int py, int px);

@@ -13,6 +13,7 @@ typedef struct {
 } Dialog;
 
 Dialog*		loadDialog(char** str, int* len, int count, int y, int x, int color);
+Dialog*		loadDialogFromConsts(const char* str, const int* len, int count, int y, int x, int color);
 int			drawDialog(Dialog* dial);
 void		incrementDialog(Dialog* dial);
 void		destroyDialog(Dialog* dial);

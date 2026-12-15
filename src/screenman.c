@@ -1,6 +1,7 @@
 #include <ncurses.h>
 #include "screenman.h"
 #include "location.h"
+#include "player.h"
 #include "utils.h"
 
 #define FRAME_MS 33
@@ -50,9 +51,21 @@ int drawScreenFrame(ScreenMan* man, long start) {
 
 	int ch = getch();
 
+	if (man->loc->entCounter > 0)
+		if (man->loc->entities[0]->y + man->loc->entities[0]->spr->height - 1
+				> man->pl->y + man->pl->spr->height - 1) {
+			if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
+				man->loc->entities[man->dial]->dial->visible = false;
+			drawn = true;
+		}
+
 	for (int i = 0; i < man->loc->entCounter; i++) {
 		if (ch == 'e') {
-			switch (man->loc->entities[i]->interact(man->pl->y, man->pl->x)) {
+			switch (man->loc->entities[i]->interact(
+						man->loc->entities[i]->y + man->loc->entities[i]->spr->height - 1,
+						man->loc->entities[i]->x + man->loc->entities[i]->spr->width / 2,
+						man->pl->y + man->pl->spr->height - 1,
+						man->pl->x + man->pl->spr->width / 2)) {
 				case NEXT_LOCATION:
 					Location* temp = man->loc;
 					man->loc = man->loc->next;
@@ -69,7 +82,8 @@ toggle:
 						goto toggle;
 
 					incrementDialog(man->loc->entities[i]->dial);
-
+					break;
+				case NOTHING:
 					break;
 				default:
 					printf("ERR: UB in entity[%d].interact\n", i);
@@ -79,7 +93,7 @@ toggle:
 
 		result += drawEntity(man->loc->entities[i]);
 		if (man->loc->entities[i]->y + man->loc->entities[0]->spr->height - 1 >
-				man->pl->y + man->pl->spr->height - 1) {
+				man->pl->y + man->pl->spr->height - 1 && !drawn) {
 			if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
 				man->loc->entities[man->dial]->dial->visible = false;
 			drawn = true;
@@ -87,12 +101,16 @@ toggle:
 
 	}
 
-	if (man->loc->entities[man->dial]->dial->visible)
-		drawDialog(man->loc->entities[man->dial]->dial);
+	if (man->loc->entCounter > 0)
+		if (man->loc->entities[man->dial]->dial->visible)
+			drawDialog(man->loc->entities[man->dial]->dial);
 
-	if (!drawn) drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch);
+	if (!drawn) 
+		if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
+			man->loc->entities[man->dial]->dial->visible = false;
 	if (man->loc->entCounter == 0)
-		drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch);
+		if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
+			man->loc->entities[man->dial]->dial->visible = false;
 
 	refresh();
 

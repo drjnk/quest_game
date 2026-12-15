@@ -7,7 +7,7 @@
 typedef struct {
 	Sprite*		spr;
 	int			y, x;
-	int			(*interact)(int, int);
+	int			(*interact)(int, int, int, int);
 	Dialog*	dial;
 } Entity;
 
@@ -15,6 +15,7 @@ typedef enum {
 	NEXT_LOCATION,
 	DIALOG_TOGGLE,
 	DIALOG_NEXT,
+	NOTHING,
 } ENT_CODES;
 
 Entity*	loadEntity(int height, int width, int color, const char* path, int y, int x);
