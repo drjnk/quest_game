@@ -1,12 +1,12 @@
 #include <stdlib.h>
-#include "dialogue.h"
+#include "dialog.h"
 #include "entity.h"
 #include "sprite.h"
 
 Entity* loadEntity(int height, int width, int color, const char* path, int y, int x) {
 	Entity* ent = malloc(sizeof(Entity));
 	ent->spr = loadSprite(height, width, color, path), ent->y = y, ent->x = x;
-	ent->dial = calloc(NULL, sizeof(Dialogue*));
+	ent->dial = calloc(NULL, sizeof(Dialog*));
 	return ent;
 }
 
