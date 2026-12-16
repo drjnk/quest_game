@@ -16,10 +16,8 @@ int** generateTileMap(Sprite* spr) {
 		for (size_t j = 0; j < spr->width; j++) {
 			if (spr->text[i][j] == '\n' || spr->text[i][j] == EOF) {
 				continue;
-			} else if (spr->text[i][j] != ' ') {
-				tiles[i][j] = 0;
 			} else {
-				tiles[i][j] = 1;
+				tiles[i][j] = (spr->text[i][j] != ' ') ? 0 : 1;
 			}
 		}
 	}
@@ -35,7 +33,8 @@ Location* loadLocation(int color, const char* path) {
 	EXPECT_PTR(
 			!(loc->entities = malloc(sizeof(Entity*) * ENTITIES_MAX)),
 			"Failed to allocate memory for entities in location");
-	loc->tiles = generateTileMap(loc->spr), loc->entCounter = 0;
+	loc->tiles = generateTileMap(loc->spr), loc->entCounter = 0,
+		loc->flag = 0;
 	return loc;
 }
 
@@ -49,6 +48,9 @@ int	drawLocation(int my, int mx, Location* loc) {
 int addEntity(Location* loc, Entity* ent) {
 	if (loc->entCounter >= ENTITIES_MAX) return -1;
 	loc->entities[loc->entCounter++] = ent;
+
+	if (ent->spr->height + ent->y - 1 < 0) return 0;
+
 	int** map = generateTileMap(ent->spr);
 	for (int i = 0; i < ent->spr->width; i++) {
 		loc->tiles[ent->spr->height + ent->y - 1][i + ent->x] = map[ent->spr->height - 1][i];
@@ -59,6 +61,21 @@ int addEntity(Location* loc, Entity* ent) {
 
 int removeEntity(Location* loc, size_t entId) {
 	return -1; // TODO: implement
+}
+
+Entity*	nearestEntity(Location* loc, Player* pl) {
+	Entity* result;
+	int min_dist = 99999;
+	for (size_t i = 0; i < loc->entCounter; i++) {
+		int d = dist(loc->entities[i]->y + loc->entities[i]->spr->height - 1,
+				loc->entities[i]->x + loc->entities[i]->spr->width / 2,
+				pl->y + pl->spr->height - 1, pl->x + pl->spr->width / 2);
+		if (d < min_dist) {
+			min_dist = d;
+			result = loc->entities[i];
+		}
+	}
+	return result;
 }
 
 int	isTileAvailable(int** tiles, int y, int x) {

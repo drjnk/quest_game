@@ -14,4 +14,5 @@
 #define OFFSET_Y 5
 #define OFFSET_X 5
 
-long getTimeInMs();
+long	getTimeInMs();
+double	dist(int y1, int x1, int y2, int x2);

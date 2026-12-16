@@ -21,5 +21,5 @@ add_executable(quest_game
 	src/dialog.c
 )
 
-target_link_libraries(quest_game PRIVATE ${CURSES_LIBRARIES})
 target_link_libraries(quest_game PRIVATE m)
+target_link_libraries(quest_game PRIVATE ${CURSES_LIBRARIES})

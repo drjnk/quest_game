@@ -7,11 +7,11 @@
 int main(void) {
 	setlocale(LC_ALL, "");
 
-	long		start = startScreen();
 	Game*		game = loadGameResources();
 	ScreenMan	man = {loadPlayer(LOCATION_H / 4 * 3, LOCATION_W / 2 - 3, 5, 5, 5, "../sprites/player.ascii"), game->startRoom};
+	long		start = startScreen(&man);
 
-    while (true) {
+    while (man.loc != NULL) {
 		if (drawScreenFrame(&man, start)) goto cleanup;
     }
 

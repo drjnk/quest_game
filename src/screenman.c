@@ -4,9 +4,7 @@
 #include "player.h"
 #include "utils.h"
 
-#define FRAME_MS 33
-
-long startScreen() {
+long startScreen(ScreenMan* man) {
     initscr();
 	if (!has_colors()) return 0L;
 
@@ -36,6 +34,8 @@ long startScreen() {
 	start_color();
     long start = getTimeInMs();
 
+	man->dial = man->loc->entities[0]->dial;
+
 	return start;
 }
 
@@ -55,62 +55,77 @@ int drawScreenFrame(ScreenMan* man, long start) {
 		if (man->loc->entities[0]->y + man->loc->entities[0]->spr->height - 1
 				> man->pl->y + man->pl->spr->height - 1) {
 			if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
-				man->loc->entities[man->dial]->dial->visible = false;
+				man->dial->visible = false;
 			drawn = true;
 		}
 
-	for (int i = 0; i < man->loc->entCounter; i++) {
-		if (ch == 'e') {
-			switch (man->loc->entities[i]->interact(
-						man->loc->entities[i]->y + man->loc->entities[i]->spr->height - 1,
-						man->loc->entities[i]->x + man->loc->entities[i]->spr->width / 2,
-						man->pl->y + man->pl->spr->height - 1,
-						man->pl->x + man->pl->spr->width / 2)) {
-				case NEXT_LOCATION:
-					Location* temp = man->loc;
-					man->loc = man->loc->next;
-					destroyLocation(temp);
-					break;
-				case DIALOG_TOGGLE:
+	if (ch == 'e') {
+		Entity* ent = nearestEntity(man->loc, man->pl);
+		switch (ent->interact(
+					ent->y + ent->spr->height - 1, ent->x + ent->spr->width / 2,
+					man->pl->y + man->pl->spr->height - 1,
+					man->pl->x + man->pl->spr->width / 2, man->loc->flag)) {
+			case NEXT_LOCATION:
+				man->loc->flag = 0;
+				Location* temp = man->loc;
+				man->loc = temp->next;
+				destroyLocation(temp);
+				return 0;
+			case DIALOG_TOGGLE:
 toggle:
-					man->loc->entities[i]->dial->visible = !man->loc
-						->entities[i]->dial->visible;
-					man->dial = i;
-					break;
-				case DIALOG_NEXT:
-					if (!man->loc->entities[i]->dial->visible)
-						goto toggle;
+				ent->dial->visible = !ent->dial->visible;
+				man->dial = ent->dial;
+				break;
+			case DIALOG_NEXT:
+				if (!ent->dial->visible)
+					goto toggle;
 
-					incrementDialog(man->loc->entities[i]->dial);
-					break;
-				case NOTHING:
-					break;
-				default:
-					printf("ERR: UB in entity[%d].interact\n", i);
-					return -1;
-			}
+				incrementDialog(ent->dial);
+				break;
+			case GIVE_FLAG:
+				man->loc->flag = 1;
+				goto toggle;
+			case INCREMENT_FLAG:
+increment:
+				if (man->loc->flag == 1) man->loc->flag++;
+				goto toggle;
+			case CHANGE_DIALOG:
+				incrementDialog(ent->dial);
+				goto increment;
+			case NOTHING:
+				break;
+			case END_GAME:
+				return -1;
+			case LONG_FLAG:
+				if (man->dial->current == 0 && !(man->dial->visible)) goto toggle;
+				if (man->dial->current == 3) man->loc->flag = 1;
+				incrementDialog(ent->dial);
+				break;
+			default:
+				printf("ERR: UB in entity.interact\n");
+				return -1;
 		}
-
-		result += drawEntity(man->loc->entities[i]);
-		if (man->loc->entities[i]->y + man->loc->entities[0]->spr->height - 1 >
-				man->pl->y + man->pl->spr->height - 1 && !drawn) {
-			if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
-				man->loc->entities[man->dial]->dial->visible = false;
-			drawn = true;
-		}
-
 	}
 
-	if (man->loc->entCounter > 0)
-		if (man->loc->entities[man->dial]->dial->visible)
-			drawDialog(man->loc->entities[man->dial]->dial);
+	for (Entity** ent = man->loc->entities; ent < man->loc->entities
+			+ man->loc->entCounter; ent++) {
+		if ((*ent)->y + (*ent)->spr->height - 1 >
+				man->pl->y + man->pl->spr->height - 1 && !drawn) {
+			if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
+				man->dial->visible = false;
+			drawn = true;
+		}
+		result += drawEntity(*ent);
+	}
 
-	if (!drawn) 
+	if (!drawn || man->loc->entCounter == 0)
 		if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
-			man->loc->entities[man->dial]->dial->visible = false;
-	if (man->loc->entCounter == 0)
-		if (drawFrameOfPlayer(man->pl, man->loc->tiles, my, mx, ch))
-			man->loc->entities[man->dial]->dial->visible = false;
+			if (man->loc->entCounter > 0)
+				man->dial->visible = false;
+
+	if (man->loc->entCounter > 0)
+		if (man->dial->visible)
+			drawDialog(man->dial);
 
 	refresh();
 

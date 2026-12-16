@@ -1,12 +1,13 @@
 #include <stdlib.h>
 #include <ncurses.h>
 #include "dialog.h"
+#include "location.h"
 #include "utils.h"
 
 Dialog* loadDialog(char** str, int* len, int count, int y, int x, int color) {
 	Dialog* dial = malloc(sizeof(Dialog));
 	EXPECT_PTR(!dial, "Failed to allocate memory for dialog");
-	dial->count = 0, dial->y = y, dial->x = x, dial->color = color,
+	dial->count = 0, dial->y = y + OFFSET_Y, dial->x = x + OFFSET_X, dial->color = color,
 		dial->visible = false, dial->current = 0, dial->count = count,
 		dial->len = len, dial->str = str;
 
@@ -31,6 +32,12 @@ Dialog* loadDialogFromConsts(const char* str, const int* len, int count, int y, 
 	}
 
 	return loadDialog(s, a, count, y, x, color);
+}
+
+Dialog* setEmptyDialog() {
+	Dialog* dial = malloc(sizeof(Dialog));
+	dial->visible = false;
+	return dial;
 }
 
 int	drawDialog(Dialog* dial) {
