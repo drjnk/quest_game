@@ -74,7 +74,7 @@ Game* loadGameResources() {
 		loadDialogFromConsts("(KaJlb9H) 4ux-/7blx", (const int[]){19}, 1, 8, 54, 7);
 	Entity* myxomop = loadEntity(3, 5, 1, "../sprites/myxomop.ascii", 15, 40);
 	myxomop->interact = toggleInteract, myxomop->dial =
-		loadDialogFromConsts("yrJly6JleHHoe u3y4eHue MATAHa", (const int[]){28}, 1, 15, 40, 7);
+		loadDialogFromConsts("yrJly6JleHHoe u3y4eHue MATAHa", (const int[]){29}, 1, 15, 40, 7);
 	addEntity(department, door);
 	addEntity(department, board);
 	addEntity(department, larisa);
