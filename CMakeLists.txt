@@ -4,6 +4,9 @@ project(quest_game C)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+set(CURSES_NEED_WIDE TRUE)
+set(CURSES_NEED_NCURSES TRUE)
+
 find_package(Curses REQUIRED)
 
 #include_directories(${CMAKE_SOURCE_DIR}/include)
@@ -21,5 +24,12 @@ add_executable(quest_game
 	src/dialog.c
 )
 
-target_link_libraries(quest_game PRIVATE m)
-target_link_libraries(quest_game PRIVATE ${CURSES_LIBRARIES})
+target_include_directories(quest_game PRIVATE
+    ${CMAKE_SOURCE_DIR}/include
+    ${CURSES_INCLUDE_DIRS}
+)
+
+target_link_libraries(quest_game PRIVATE
+    m
+    ${CURSES_LIBRARIES}
+)

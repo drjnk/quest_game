@@ -77,6 +77,7 @@ toggle:
 				man->dial = ent->dial;
 				break;
 			case DIALOG_NEXT:
+next:
 				if (!ent->dial->visible)
 					goto toggle;
 
@@ -98,8 +99,8 @@ increment:
 				return -1;
 			case LONG_FLAG:
 				if (man->dial->current == 0 && !(man->dial->visible)) goto toggle;
-				if (man->dial->current == 3) man->loc->flag = 1;
-				incrementDialog(ent->dial);
+				if (man->dial->current == 2) man->loc->flag = 1;
+				goto next;
 				break;
 			default:
 				printf("ERR: UB in entity.interact\n");

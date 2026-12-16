@@ -14,8 +14,8 @@ Game* loadGameResources() {
 
 	Entity* rock = loadEntity(4, 7, 4, "../sprites/rock.ascii", 11, 37);
 	rock->interact = dialogInteract;
-	rock->dial = loadDialogFromConsts("DisclaimerColorGoAway",
-			(const int[]){10, 5, 2, 4}, 4, 8, 37, 1);
+	rock->dial = loadDialogFromConsts("Bce coB/7aDeHu9 CJly4auHblB3auMoDeucTByuTe c Ll,BeTHblMCopu 3a TpaHcJluT",
+			(const int[]){26, 29, 17}, 3, 8, 37, 1);
 
 	Entity* door = loadEntity(6, 5, 3, "../sprites/door.ascii", -5, 70);
 	door->interact = nextLocationInteract;
@@ -26,18 +26,18 @@ Game* loadGameResources() {
 	Location* cabinet = loadLocation(7, "../sprites/cabinet.ascii");
 	Entity* board = loadEntity(5, 33, 2, "../sprites/board.ascii", -4, 12);
 	board->interact = toggleInteract, board->dial =
-		loadDialogFromConsts("Bloody and dirty", (const int[]){16}, 1, -4, 12, 7);
+		loadDialogFromConsts("B rp93u u B KpoBu", (const int[]){17}, 1, -4, 12, 7);
 	Entity* table = loadEntity(3, 13, 3, "../sprites/table.ascii", 2, 65);
-	table->dial = loadDialogFromConsts("Very messy", (const int[]){10}, 1, 3, 67, 7),
+	table->dial = loadDialogFromConsts("O4eHb rP93Ho", (const int[]){12}, 1, 3, 67, 7),
 	table->interact = dialogInteract;
 	Entity* mrp = loadEntity(5, 5, 2, "../sprites/mrp.ascii", -1, 69);
 	Entity* laptop = loadEntity(3, 4, 2, "../sprites/laptop.ascii", 5, 30);
 	laptop->interact = giveFlagInteract, laptop->dial = loadDialogFromConsts(
-			"Flag", (const int[]){4}, 1, 5, 30, 7);
+			"Yc/7eBaEMoCTb ZVO-12-26", (const int[]){23}, 1, 5, 30, 7);
 
 	door = loadEntity(6, 5, 3, "../sprites/door.ascii", -5, 2);
 	door->interact = checkFlagInteract, door->dial = loadDialogFromConsts(
-			"Get flag", (const int[]){8}, 1, -5, 2, 7);
+			"PaHo yxoDuTb", (const int[]){12}, 1, -5, 2, 7);
 
 	addEntity(cabinet, door);
 	addEntity(cabinet, board);
@@ -48,13 +48,13 @@ Game* loadGameResources() {
 	Location* vahta = loadLocation(7, "../sprites/vahta.ascii");
 	Entity* dean = loadEntity(5, 7, 1, "../sprites/dean.ascii", 3, 9);
 	dean->interact = flagableDialogInteract, dean->dial = loadDialogFromConsts(
-			"idkLarisa", (const int[]){3, 6}, 2, 1, 9, 1);
+			"DeKaH CKa3aJl He BblHocuTb cop u3 u36blMr /7. pyraJlc9 c Jlapucou", (const int[]){39, 26}, 2, 1, 5, 1);
 	Entity* skud = loadEntity(3, 6, 3, "../sprites/skud.ascii", 7, 60);
 	skud->interact = giveFlagInteract, skud->dial = loadDialogFromConsts(
-			"Felix", (const int[]){5}, 1, 4, 60, 3);
+			"FeJluKc u3 ZVO-12-26 BblxoDuJl /7o3DHo", (const int[]){38}, 1, 4, 60, 3);
 	door = loadEntity(6, 5, 3, "../sprites/door.ascii", -5, 3);
 	door->interact = checkFlagInteract, door->dial = loadDialogFromConsts(
-			"Get flag", (const int[]){8}, 1, -5, 3, 7);
+			"PaHo yxoDuTb", (const int[]){12}, 1, -5, 3, 7);
 	addEntity(vahta, door);
 	addEntity(vahta, dean);
 	addEntity(vahta, skud);
@@ -62,40 +62,56 @@ Game* loadGameResources() {
 	Location* department = loadLocation(7, "../sprites/department.ascii");
 	Entity* larisa = loadEntity(5, 5, 1, "../sprites/larisa.ascii", 7, 60);
 	larisa->interact = giveFlagInteract, larisa->dial = loadDialogFromConsts(
-			"Felix", (const int[]){5}, 1, 3, 60, 1);
+			"OH yJlu4uJl B /7JlaruaTe FeJluKca", (const int[]){33}, 1, 3, 55, 1);
 	door = loadEntity(6, 5, 3, "../sprites/door.ascii", -5, 3);
 	door->interact = checkFlagInteract, door->dial = loadDialogFromConsts(
-			"Get flag", (const int[]){8}, 1, -5, 3, 7);
+			"PaHo yxoDuTb", (const int[]){12}, 1, -5, 3, 7);
+	board = loadEntity(5, 33, 2, "../sprites/board.ascii", -4, 12);
+	board->interact = toggleInteract, board->dial =
+		loadDialogFromConsts("KaFeDpa LLluLLlMaTa uuu", (const int[]){23}, 1, -4, 12, 7);
+	Entity* kalik = loadEntity(4, 6, 3, "../sprites/kalik.ascii", 8, 54);
+	kalik->interact = toggleInteract, kalik->dial =
+		loadDialogFromConsts("(KaJlb9H) 4ux-/7blx", (const int[]){19}, 1, 8, 54, 7);
+	Entity* myxomop = loadEntity(3, 5, 1, "../sprites/myxomop.ascii", 15, 40);
+	myxomop->interact = toggleInteract, myxomop->dial =
+		loadDialogFromConsts("yrJly6JleHHoe u3y4eHue MATAHa", (const int[]){28}, 1, 15, 40, 7);
 	addEntity(department, door);
+	addEntity(department, board);
 	addEntity(department, larisa);
+	addEntity(department, kalik);
+	addEntity(department, myxomop);
 
 	Location* obsch = loadLocation(7, "../sprites/obsch.ascii");
 	Entity* neighbour = loadEntity(5, 5, 4, "../sprites/neighbour.ascii", 7, 60);
 	neighbour->interact = giveFlagInteract, neighbour->dial = loadDialogFromConsts(
-			"Yes", (const int[]){3}, 1, 3, 60, 1);
+			"Da, Mo>l<eLLlb Bce cMoTpeTb", (const int[]){27}, 1, 3, 60, 1);
 	Entity* tr = loadEntity(2, 4, 1, "../sprites/tr.ascii", 20, 15);
 	tr->interact = flagableDialogInteract, tr->dial = loadDialogFromConsts(
-			"You can'tBlood", (const int[]){9, 5}, 2, 16, 15, 1);
+			"A ecJlu coceD /7poTuB?KpoBb", (const int[]){22, 5}, 2, 16, 15, 1);
 	door = loadEntity(6, 5, 3, "../sprites/door.ascii", -5, 3);
 	door->interact = checkFlag2Interact, door->dial = loadDialogFromConsts(
-			"Get flag", (const int[]){8}, 1, -5, 3, 7);
+			"PaHo yxoDuTb", (const int[]){12}, 1, -5, 3, 7);
+	Entity* bed = loadEntity(5, 18, 2, "../sprites/bed.ascii", -4, 12);
+	bed->interact = toggleInteract, bed->dial = loadDialogFromConsts(
+			"o6LLl,ara /7Ty MEMPA", (const int[]){20}, 1, -4, 12, 7);
 	addEntity(obsch, door);
+	addEntity(obsch, bed);
 	addEntity(obsch, neighbour);
 	addEntity(obsch, tr);
 
 	Location* final = loadLocation(7, "../sprites/cabinet.ascii");
 	board = loadEntity(5, 33, 2, "../sprites/board.ascii", -4, 12);
 	board->interact = toggleInteract, board->dial =
-		loadDialogFromConsts("Bloody and dirty", (const int[]){16}, 1, -4, 12, 7);
+		loadDialogFromConsts("Y>l<e oTMblJlu", (const int[]){14}, 1, -4, 12, 7);
 	Entity* felix = loadEntity(5, 5, 2, "../sprites/felix.ascii", 3, 50);
 	felix->interact = longFlagInteract, felix->dial = loadDialogFromConsts(
-			"NoTr?Wth!Yes", (const int[]){2, 3, 4, 3}, 4, 0, 50, 2);
+			"9 ero He TporaJl!B cMblCJle mo9 TeTpaDb?KaKoro 4ePTa!YMoJl9l-0, 3a6yDb!", (const int[]){17, 23, 13, 18}, 4, 0, 50, 2);
 	table = loadEntity(3, 13, 3, "../sprites/table.ascii", 2, 65);
-	table->dial = loadDialogFromConsts("Very messy", (const int[]){10}, 1, 3, 67, 7),
+	table->dial = loadDialogFromConsts("/7blTaJluCb oTMblTb", (const int[]){19}, 1, 3, 67, 7),
 	table->interact = dialogInteract;
 	door = loadEntity(6, 5, 3, "../sprites/door.ascii", -5, 3);
 	door->interact = checkFlagFinal, door->dial = loadDialogFromConsts(
-			"Get flag", (const int[]){8}, 1, -5, 3, 7);
+			"PaHo yxoDuTb", (const int[]){12}, 1, -5, 3, 7);
 	addEntity(final, door);
 	addEntity(final, board);
 	addEntity(final, table);
@@ -106,8 +122,6 @@ Game* loadGameResources() {
 	vahta->next = department;
 	department->next = obsch;
 	obsch->next = final;
-
-	game->startRoom = obsch;
 
 	return game;
 }
